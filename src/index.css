@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --sat: env(safe-area-inset-top, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+    --sal: env(safe-area-inset-left, 0px);
+    --sar: env(safe-area-inset-right, 0px);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+  }
+}
+
+/* Reference card typography */
+.font-card-body {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+}
+
+.font-card-script {
+  font-family: "Courgette", Georgia, cursive;
+}
+
+.font-card-crimson {
+  font-family: "Lobster Two", Georgia, cursive;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.font-ui {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Mobile Card Stage */
+.mobile-stage {
+  height: 100dvh;
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .mobile-stage-framed {
+    height: min(840px, 93dvh);
+    border-radius: 28px;
+    box-shadow:
+      0 26px 70px rgba(72, 38, 16, 0.22),
+      0 0 0 2px rgba(212, 169, 98, 0.55);
+  }
+}
+
+/* 3D perspective for split doors & page flips */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@keyframes goldenGlowPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes twinkleStar {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.animate-golden-pulse {
+  animation: goldenGlowPulse 2.4s ease-in-out infinite;
+}
+
+.animate-twinkle-star {
+  animation: twinkleStar 2.6s ease-in-out infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

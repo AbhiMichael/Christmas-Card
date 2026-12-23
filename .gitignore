@@ -1,0 +1,14 @@
+# Dependencies & build output
+node_modules
+dist
+tsconfig.tsbuildinfo
+
+# Local env & Vercel
+.env
+.env.*
+.vercel
+
+# Editor & OS
+.DS_Store
+Thumbs.db
+*.local
